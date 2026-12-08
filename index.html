@@ -133,10 +133,10 @@
      glossy plastic — running edge to edge, strip 290px
      desktop / 185px phone.
      FRAMES are squarish like 135-film frames (~3:2): 300×196px
-     desktop / 162×106px phone. Six photos drift right-to-left
+     desktop / 162×106px phone. Seven photos drift right-to-left
      in a seamless loop (set duplicated, track translates -50%)
-     at ~27px/s — the typical measured marquee speed: 69s per
-     loop on desktop (1860px set) and 38s on phone (1032px
+     at ~27px/s — the typical measured marquee speed: 80s per
+     loop on desktop (2170px set) and 44s on phone (1176px
      set), so the drift speed stays constant across widths.
      Hover pauses on desktop;
      reduced-motion shows it fully static. The photos NEVER
@@ -206,7 +206,7 @@
      and nothing clips at the edge, in Safari or Chrome.
      PHONE
      SEGMENTING (≤640px only): the print segment renders on
-     odd frames only (1, 3, 5); even frames' top bands stay
+     odd frames only (1, 3, 5, 7); even frames' top bands stay
      empty black, giving a full frame's width of black gap
      between segments like the Kodak sample — on the narrow
      phone frames a segment on every frame read as one
@@ -221,8 +221,8 @@
      the outer edge — .banner-num inside each frame
      (top:100% + 29px desktop / +24px phone).
      SEAM MATHS: one set is a whole number of hole pitches —
-     desktop 6×300 + 5×10 gap + 10 padding = 1860px = 60×31
-     pitches; phone 6×162 + 50 + 10 = 1032px = 43×24
+     desktop 7×300 + 6×10 gap + 10 padding = 2170px = 70×31
+     pitches; phone 7×158 + 60 + 10 = 1176px = 49×24
      pitches — so the hole pattern restarts in phase at
      every set boundary and the -50% loop seam shows no jump.
      EDGE FADES: a horizontal mask on the stationary strip
@@ -230,7 +230,7 @@
      left/right edges (transparent at 0%/100%, opaque
      6%–94%), like the reference's soft fades. */
   .banner-strip{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);position:relative;isolation:isolate;background:#1a1511;height:290px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%)}
-  .banner-track{display:flex;width:max-content;height:100%;animation:bannerMarquee 69s linear infinite;will-change:transform}
+  .banner-track{display:flex;width:max-content;height:100%;animation:bannerMarquee 80s linear infinite;will-change:transform}
   .banner-strip:hover .banner-track{animation-play-state:paused}
   .banner-set{display:flex;gap:10px;padding-right:10px;height:100%;flex:none;position:relative;align-items:center;background:linear-gradient(180deg,rgba(255,236,200,.09) 0%,rgba(255,236,200,.02) 13%,rgba(255,236,200,0) 30%,rgba(0,0,0,.12) 87%,rgba(255,236,200,.05) 100%),#1a1511}
   .banner-set::before,.banner-set::after{content:"";position:absolute;left:0;right:0;height:42px;z-index:4;pointer-events:none;background-repeat:repeat-x;background-position:0 0}
@@ -245,19 +245,20 @@
   .banner-frame img.banner-img-river{object-position:65% center}
   .banner-frame img.banner-img-cockpit{object-position:50% center}
   .banner-frame img.banner-img-flying{object-position:center 32%}
+  .banner-frame img.banner-img-ppc{object-position:50% center}
   .banner-print{position:absolute;bottom:calc(100% + 29px);left:2px;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.09em;color:#e8e6df;white-space:nowrap}
   .banner-counter{position:absolute;bottom:calc(100% + 29px);right:2px;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.09em;color:#e8e6df;white-space:nowrap}
   .banner-num{position:absolute;top:calc(100% + 29px);right:2px;text-align:right;font-size:11px;font-weight:600;line-height:1;letter-spacing:.18em;color:#e8e6df;font-variant-numeric:tabular-nums;white-space:nowrap}
   @keyframes bannerMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media(max-width:640px){
     .banner-strip{height:185px}
-    .banner-track{animation-duration:38s}
-    .banner-frame{width:162px}
+    .banner-track{animation-duration:44s}
+    .banner-frame{width:158px}
     .banner-frame img{height:106px}
     .banner-num{font-size:9.5px;top:calc(100% + 24px);letter-spacing:.14em}
     .banner-print{font-size:10px;bottom:calc(100% + 24px);letter-spacing:.07em}
     /* PHONE ONLY: the print segment shows on ODD frames only
-       (1, 3, 5) — even frames' top bands stay empty black, so a
+       (1, 3, 5, 7) — even frames' top bands stay empty black, so a
        full frame's width of black separates each text segment,
        like the Kodak sample's segmented print. Counters and
        bottom frame numbers still print on every frame. */
@@ -1258,7 +1259,7 @@
 </div>
 
 <div class="wrap" style="padding-top:48px" data-page="home">
-  <figure class="banner-strip" aria-hidden="true"><div class="banner-track"><div class="banner-set"><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 1A</span><img loading="eager" decoding="async" class="banner-img-hangar" src="assets/a005.webp" alt="" /><span class="banner-num">1 · 1A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 2A</span><img loading="eager" decoding="async" class="banner-img-selfie" src="assets/a006.webp" alt="" /><span class="banner-num">2 · 2A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 3A</span><img loading="eager" decoding="async" class="banner-img-shop" src="assets/a007.webp" alt="" /><span class="banner-num">3 · 3A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 4A</span><img loading="eager" decoding="async" class="banner-img-dusk" src="assets/a008.webp" alt="" /><span class="banner-num">4 · 4A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 5A</span><img loading="eager" decoding="async" class="banner-img-river" src="assets/a009.webp" alt="" /><span class="banner-num">5 · 5A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 6A</span><img loading="eager" decoding="async" class="banner-img-cockpit" src="assets/a010.webp" alt="" /><span class="banner-num">6 · 6A</span></span></div><div class="banner-set" aria-hidden="true"><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 1A</span><img loading="eager" decoding="async" class="banner-img-hangar" src="assets/a005.webp" alt="" /><span class="banner-num">1 · 1A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 2A</span><img loading="eager" decoding="async" class="banner-img-selfie" src="assets/a006.webp" alt="" /><span class="banner-num">2 · 2A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 3A</span><img loading="eager" decoding="async" class="banner-img-shop" src="assets/a007.webp" alt="" /><span class="banner-num">3 · 3A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 4A</span><img loading="eager" decoding="async" class="banner-img-dusk" src="assets/a008.webp" alt="" /><span class="banner-num">4 · 4A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 5A</span><img loading="eager" decoding="async" class="banner-img-river" src="assets/a009.webp" alt="" /><span class="banner-num">5 · 5A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 6A</span><img loading="eager" decoding="async" class="banner-img-cockpit" src="assets/a010.webp" alt="" /><span class="banner-num">6 · 6A</span></span></div></div></figure>
+  <figure class="banner-strip" aria-hidden="true"><div class="banner-track"><div class="banner-set"><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 1A</span><img loading="eager" decoding="async" class="banner-img-hangar" src="assets/a005.webp" alt="" /><span class="banner-num">1 · 1A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 2A</span><img loading="eager" decoding="async" class="banner-img-selfie" src="assets/a006.webp" alt="" /><span class="banner-num">2 · 2A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 3A</span><img loading="eager" decoding="async" class="banner-img-shop" src="assets/a007.webp" alt="" /><span class="banner-num">3 · 3A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 4A</span><img loading="eager" decoding="async" class="banner-img-dusk" src="assets/a008.webp" alt="" /><span class="banner-num">4 · 4A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 5A</span><img loading="eager" decoding="async" class="banner-img-river" src="assets/a009.webp" alt="" /><span class="banner-num">5 · 5A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 6A</span><img loading="eager" decoding="async" class="banner-img-cockpit" src="assets/a010.webp" alt="" /><span class="banner-num">6 · 6A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 7A</span><img loading="eager" decoding="async" class="banner-img-ppc" src="assets/a064.webp" alt="" /><span class="banner-num">7 · 7A</span></span></div><div class="banner-set" aria-hidden="true"><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 1A</span><img loading="eager" decoding="async" class="banner-img-hangar" src="assets/a005.webp" alt="" /><span class="banner-num">1 · 1A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 2A</span><img loading="eager" decoding="async" class="banner-img-selfie" src="assets/a006.webp" alt="" /><span class="banner-num">2 · 2A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 3A</span><img loading="eager" decoding="async" class="banner-img-shop" src="assets/a007.webp" alt="" /><span class="banner-num">3 · 3A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 4A</span><img loading="eager" decoding="async" class="banner-img-dusk" src="assets/a008.webp" alt="" /><span class="banner-num">4 · 4A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 5A</span><img loading="eager" decoding="async" class="banner-img-river" src="assets/a009.webp" alt="" /><span class="banner-num">5 · 5A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 6A</span><img loading="eager" decoding="async" class="banner-img-cockpit" src="assets/a010.webp" alt="" /><span class="banner-num">6 · 6A</span></span><span class="banner-frame"><span class="banner-print">BLUE SKIES GYROS · 87TX</span><span class="banner-counter">▸ 7A</span><img loading="eager" decoding="async" class="banner-img-ppc" src="assets/a064.webp" alt="" /><span class="banner-num">7 · 7A</span></span></div></div></figure>
 </div>
 
 <!-- 3 · OUR EXPERTISE — the site's own Build / Maintain / Train -->
@@ -1692,6 +1693,12 @@
       </article>
     </div>
 
+
+    <figure style="margin:36px 0 8px">
+      <video controls playsinline preload="metadata" poster="assets/a065.jpg" aria-label="Craig McPherson with his powered parachute at Fainting Goat Airport" style="width:100%;display:block;border-radius:14px;background:#000"><source src="assets/a066.mp4" type="video/mp4" /><source src="assets/a067.webm" type="video/webm" /></video>
+      <figcaption style="margin-top:10px;font-size:15px">Craig and the powered parachute — laying out the wing at 87TX</figcaption>
+    </figure>
+
     <div class="faq">
       <div class="faq-item"><h4>How long does it take?</h4><p>Most gyros can be built in about two to four weeks, depending on the model.</p></div>
       <div class="faq-item"><h4>How much does it cost?</h4><p>Depending on the model, builder-assisted assembly costs from $3,000 to $5,000.</p></div>
@@ -1951,6 +1958,7 @@ Stacy leading in the air, Tim leading on the ground and on the radio.</p><a clas
     <p class="section-lede">Straight from the Blue Skies Gyros gallery — the field, the machines and the people who fly them.</p>
     <div class="gallery">
       <figure class="gallery-video"><video id="galleryIntroVideo" controls playsinline preload="metadata" poster="assets/a056.jpg" aria-label="Blue Skies Gyros intro video — gyroplanes at Fainting Goat Airport. Click to play or pause."><source src="assets/a057.mp4" type="video/mp4" /><source src="assets/a058.webm" type="video/webm" /></video><button type="button" class="gv-play" id="galleryIntroPlay" aria-label="Play the intro film — flying at 87TX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg></button><figcaption>Our intro film — flying at 87TX</figcaption></figure>
+      <figure class="gallery-video"><video controls playsinline preload="metadata" poster="assets/a065.jpg" aria-label="Craig McPherson with his powered parachute at Fainting Goat Airport"><source src="assets/a066.mp4" type="video/mp4" /><source src="assets/a067.webm" type="video/webm" /></video><button type="button" class="gv-play" aria-label="Play the powered parachute film — Craig at 87TX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg></button><figcaption>Craig and the powered parachute — laying out the wing at 87TX</figcaption></figure>
       <figure tabindex="0" role="button" aria-label="Enlarge photo"><img loading="lazy" decoding="async" src="assets/a059.webp" alt="Red AutoGyro Calidus and green gyroplane on the grass at Fainting Goat Airport" /><figcaption>Calidus &amp; MTO on the grass at 87TX</figcaption></figure>
       <figure tabindex="0" role="button" aria-label="Enlarge photo"><img loading="lazy" decoding="async" src="assets/a060.webp" alt="Red gyroplane with two helmeted pilots on the field, a powered parachute flying overhead" /><figcaption>Ready to fly — PPC overhead</figcaption></figure>
       <figure tabindex="0" role="button" aria-label="Enlarge photo"><img loading="lazy" decoding="async" src="assets/a021.webp" alt="Gyroplanes flying and parked at Blue Skies Gyros, Blum Texas" /><figcaption>From the Blue Skies gallery</figcaption></figure>
@@ -3462,7 +3470,7 @@ Stacy leading in the air, Tim leading on the ground and on the radio.</p><a clas
     openLbFromFigure(fig);
   });
 
-  /* ---------- Gallery intro film — click-to-play/pause (delegated) ----------
+  /* ---------- Gallery films — click-to-play/pause (delegated) ----------
      The lightbox above deliberately skips the .gallery-video figure,
      so the film gets its own behavior here: ONE delegated document-level
      click handler (the pattern that works in the preview frame) toggles
@@ -3473,8 +3481,7 @@ Stacy leading in the air, Tim leading on the ground and on the radio.</p><a clas
      video's real play / pause / ended events (capture phase, since
      media events do not bubble), so it also stays correct when the
      native controls are what started or stopped playback. */
-  function gvToggle(){
-    var v = document.getElementById('galleryIntroVideo');
+  function gvToggle(v){
     if (!v) return;
     if (v.paused || v.ended) {
       var p = v.play();
@@ -3488,7 +3495,7 @@ Stacy leading in the air, Tim leading on the ground and on the radio.</p><a clas
     if (!t || !t.closest) return;
     var fig = t.closest('#gallery .gallery-video');
     if (!fig) return;
-    var v = document.getElementById('galleryIntroVideo');
+    var v = fig.querySelector('video');
     if (!v) return;
     if (t === v) {
       /* Clicks on the video itself: the bottom strip is the native
@@ -3500,11 +3507,11 @@ Stacy leading in the air, Tim leading on the ground and on the radio.</p><a clas
          toggles cancel out and the film looks stuck. */
       e.preventDefault();
     }
-    gvToggle();
+    gvToggle(v);
   });
   function gvSync(e){
     var v = e.target;
-    if (!v || v.id !== 'galleryIntroVideo' || !v.closest) return;
+    if (!v || v.tagName !== 'VIDEO' || !v.closest) return;
     var fig = v.closest('.gallery-video');
     if (!fig) return;
     if (e.type === 'play') fig.classList.add('playing');
