@@ -1,4 +1,11 @@
 <!doctype html>
+<!-- Blue Skies Gyros — built & maintained by Amir Shaikh -->
+<!--
+  Changelog:
+  - Dec 2026 - Financing & insurance updated (Banterra Aircraft Finance; Symphony Risk)
+  - Dec 2026 - Craig's PPC video added to Gallery & Services; home film banner updated
+  - Nov 2026 - Site rebuilt in its current form and launched
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1217,6 +1224,9 @@
 </div>
 
 <!-- 1 · HERO — David's first AutoGyro flight with Craig (AutoGyro USA) -->
+<!-- HERO VIDEO - HANDS OFF: the loop, poster and banner timing were tuned
+     deliberately over several rounds. Do not swap the video or change the
+     loop without checking the whole home page on a phone afterwards. -->
 <section class="hero" id="top" style="padding:0" data-page="home">
   <div class="hero-bg">
     <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/a002.jpg" aria-label="David's first AutoGyro flight with Craig McPherson — gyroplanes flying over the Texas countryside">
@@ -1730,6 +1740,12 @@
       <div class="maint-img"><img loading="lazy" decoding="async" src="assets/a032.webp" alt="Gyroplane in the shop at Blue Skies Gyros during maintenance" /></div>
     </div>
 
+    <!--
+      SERVICE BOOKING FORM - how it works (do not break):
+      - Desktop: submits via the FormSubmit AJAX endpoint; Craig's team calls back.
+      - Phone: the same form hands off to an SMS link instead (see data-sms-url in the script below).
+      - The email field only shows on desktop - that is deliberate.
+    -->
     <form id="serviceForm" novalidate>
       <h3>Service booking request</h3>
       <p class="sub">Fill this in and Craig's team will call you back to confirm your slot.</p>
@@ -3962,5 +3978,6 @@ Stacy leading in the air, Tim leading on the ground and on the radio.</p><a clas
     btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
   });
 </script>
+<script>console.log('Blue Skies Gyros - built & maintained by Amir Shaikh');</script>
 </body>
 </html>
